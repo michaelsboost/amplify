@@ -16,15 +16,16 @@
     <meta name="msapplication-navbutton-color" content="#13171f">
 <meta property="og:type" content="website" />
 <meta property="og:description" content="Amplify is a free, open-source vegan advocacy studio that transforms facts, research and real-world photography into compelling, shareable graphics without generative AI." />
+    <link rel="manifest" href="manifest.json">
     <link rel="shortcut icon" type="image/png" href="imgs/logo.png">
     <link rel="icon" type="image/png" href="imgs/logo.png" />
     <link rel="apple-touch-icon" href="imgs/logo.png">
+    <link rel="stylesheet" href="dist/bundle.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800;900&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.10/dist/cdn.min.js"></script>
   
-    <link rel="stylesheet" href="src/bundle.css">
   <link rel="canonical" href="https://michaelsboost.com/amplify/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Amplify">
@@ -43,8 +44,17 @@
 <meta name="twitter:image:alt" content="Amplify promotional banner">
 </head>
   <body>
-
-<div x-data="amplify()" x-cloak="" x-effect="queueSave()" class="min-h-screen text-white antialiased" style="background:#09090b">
+    
+<div x-data="amplify()" x-cloak="" x-effect="queueSave()" class="min-h-screen text-white antialiased" style="background:#09090b"><section x-show="publishOpen" x-cloak style="position:fixed;inset:0;z-index:1000;background:#09090bee;overflow:auto;padding:16px" @keydown.escape.window="if(!videoBusy)publishOpen=false">
+<div style="max-width:760px;margin:auto;background:#18181b;border:1px solid #3f3f46;border-radius:18px;padding:18px;display:grid;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-size:22px;font-weight:800">Preview &amp; publish</h2><button class="btn-soft" :disabled="videoBusy" @click="publishOpen=false">Close</button></div>
+<label>Evidence URL<input class="field" style="width:100%;background:#27272a;padding:10px;border-radius:8px" type="url" x-model="design.sourceUrl" placeholder="https://…"></label><a x-show="design.sourceUrl && design.sourceUrl.startsWith('https://')" :href="design.sourceUrl.startsWith('https://')?design.sourceUrl:'#'" target="_blank" rel="noopener noreferrer" style="color:#86efac">Open evidence ↗</a>
+<p style="font-size:12px;color:#a1a1aa">Edited claims and custom sources require independent review. The main canvas is your image preview.</p>
+<button class="btn-primary" @click="exportPNG()" :disabled="videoBusy">Export PNG + caption</button><button class="btn-soft" @click="exportPNG('jpeg')" :disabled="videoBusy">Export JPEG + caption</button>
+<button class="btn-soft" @click="printGraphic()">Print graphic</button><h3 style="font-size:18px;font-weight:700">Video studio</h3><p style="font-size:12px;color:#a1a1aa">Upload real footage you have permission to edit. Video stays in this session. Choose original audio, timed text and fade. MP4 when supported, otherwise WebM.</p>
+<input type="file" accept="video/mp4,video/webm,video/*" @change="setVideo($event)" :disabled="videoBusy"><a href="https://commons.wikimedia.org/wiki/Category:Videos" target="_blank" rel="noopener noreferrer" style="color:#86efac">Find licensed footage on Wikimedia Commons ↗</a>
+<div style="display:grid;gap:8px"><label>Search reusable footage <input class="field" x-model="footageQuery" @keydown.enter.prevent="searchFootage()"></label><button class="btn-soft" @click="searchFootage()" :disabled="videoBusy">Search Wikimedia Commons</button><p x-text="footageStatus"></p><template x-for="f in footageResults" :key="f.page"><div><a :href="f.page" target="_blank" rel="noopener" x-text="f.title+' · '+f.license"></a> <button class="btn-soft" @click="useFootage(f)" :disabled="videoBusy">Use footage</button></div></template></div><div x-show="videoUrl" style="display:grid;gap:10px"><video id="ampVideo" :src="videoUrl||null" muted playsinline preload="metadata" style="max-height:100px;width:100%;background:#000" controls></video><label>Footage credit / license / URL<input style="width:100%;background:#27272a;padding:10px" x-model="videoCredit" :disabled="videoBusy"></label><div style="display:flex;gap:12px"><label>Start (seconds)<input style="width:100%;background:#27272a;padding:8px" type="number" min="0" x-model.number="videoStart" :disabled="videoBusy"></label><label>Length (seconds)<input style="width:100%;background:#27272a;padding:8px" type="number" min="0.1" x-model.number="videoLength" :disabled="videoBusy"></label></div><div style="display:grid;gap:8px"><label><input type="checkbox" x-model="videoAudio" :disabled="videoBusy"> Preserve original audio</label><label>Format <select x-model="videoFormat" :disabled="videoBusy"><option value="auto">Automatic</option><option value="mp4">MP4</option><option value="webm">WebM</option></select></label><label>Timed text <input class="field" x-model="videoText" :disabled="videoBusy"></label><label>Text starts (s) <input type="number" min="0" x-model.number="videoTextStart" :disabled="videoBusy"></label><label>Text ends (s) <input type="number" min="0" x-model.number="videoTextEnd" :disabled="videoBusy"></label><label>Fade in/out (s) <input type="number" min="0" step="0.1" x-model.number="videoFade" :disabled="videoBusy"></label></div><canvas id="ampVideoCanvas" style="width:100%;max-height:55vh;object-fit:contain;background:#000"></canvas><progress max="100" :value="videoProgress" style="width:100%"></progress><div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn-soft" @click="runVideo(false)" :disabled="videoBusy">Play composed preview</button><button class="btn-primary" @click="runVideo(true)" :disabled="videoBusy">Export video</button><button class="btn-soft" @click="videoStop=true" x-show="videoBusy">Cancel</button><button class="btn-soft" @click="clearVideo()" :disabled="videoBusy">Remove footage</button></div></div>
+<h3 style="font-size:18px;font-weight:700">Social caption</h3><div style="display:flex;gap:10px"><select x-model="platform" style="background:#27272a;padding:8px"><option>TikTok</option><option>Instagram</option><option>YouTube</option><option>Facebook</option></select><select x-model="tone" style="background:#27272a;padding:8px"><option>Direct</option><option>Educational</option><option>Emotional</option></select></div><label>Suggested title</label><p x-text="postTitle()" style="font-weight:700"></p><label>Suggested body + hashtags</label><textarea readonly :value="postBody()" rows="9" style="width:100%;background:#27272a;padding:12px;border-radius:8px"></textarea><button class="btn-primary" @click="copyPost()">Copy title, body &amp; tags</button></div></section>
 
 <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
   <div class="absolute -left-40 -top-40 h-[36rem] w-[36rem] rounded-full blur-[130px]" style="background:rgba(16,185,129,.18)"></div>
@@ -143,7 +153,7 @@
       <button class="amp-force-save icon-btn" @click="persistAll(); toast('Saved')" title="Force save">
         <svg class="h-4 w-4"><use href="#i-save"></use></svg>
       </button>
-      <button class="btn-primary" @click="exportPNG()">
+      <button class="btn-primary" @click="publishOpen=true">
         <svg class="h-4 w-4"><use href="#i-download"></use></svg>
         <span class="hidden sm:inline">Export</span>
       </button>
@@ -189,13 +199,13 @@
         <div x-show="mode==='discover'" x-transition.opacity="" class="space-y-4">
           <div>
             <h2 class="font-display text-xl font-bold tracking-tight">Discover</h2>
-            <p class="mt-0.5 text-xs text-white/40">Facts, research &amp; stats for vegan advocacy.</p>
+            <p class="mt-0.5 text-xs text-white/40">Search curated facts with direct evidence links.</p>
           </div>
 
           <div class="flex gap-2">
             <div class="relative flex-1">
               <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white/30"><use href="#i-search"></use></svg>
-              <input x-model="q" @keydown.enter.prevent="searchWeb()" type="text" class="field field-search" placeholder="Search vegan research…">
+              <input x-model="q" type="text" class="field field-search" placeholder="Search verified facts…">
             </div>
             <button class="icon-btn" @click="surprise()" title="Surprise me">
               <svg class="h-4 w-4"><use href="#i-zap"></use></svg>
@@ -203,16 +213,11 @@
           </div>
 
           <div class="no-bar -mx-1 flex gap-1.5 overflow-x-auto px-1">
-            <template x-for="c in ['All','Animals','Environment','Health','Food','Ethics']" :key="c">
+            <template x-for="c in ['All',...new Set(FACTS.map(f=>f.cat))]" :key="c">
               <button @click="cat = c" class="chip" :class="cat===c ? 'chip-active' : ''" x-text="c"></button>
             </template>
           </div>
 
-          <button class="btn-soft w-full" @click="searchWeb()" :disabled="searching">
-            <svg class="h-4 w-4" x-show="!searching"><use href="#i-book"></use></svg>
-            <svg class="h-4 w-4 animate-spin" x-show="searching" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9" stroke-opacity=".25"></circle><path d="M21 12a9 9 0 0 0-9-9" stroke-linecap="round"></path></svg>
-            <span x-text="searching ? 'Searching research…' : 'Search the research index'"></span>
-          </button>
 
           <div class="space-y-2.5">
             <template x-for="f in filteredFacts()" :key="f.id">
@@ -225,8 +230,8 @@
                 </div>
                 <p class="mt-2 font-display text-[22px] font-extrabold leading-none tracking-tight text-white" x-text="f.stat"></p>
                 <p class="mt-1.5 text-[12.5px] leading-snug text-white/60" x-text="f.text"></p>
-                <div class="mt-2.5 flex items-center justify-between gap-2">
-                  <span class="truncate text-[10px] font-medium uppercase tracking-wider text-white/30" x-text="f.source + (f.url ? '' : ' · review source')"></span>
+                <p style="font-size:11px;color:#a1a1aa" x-text="f.scope + ' · ' + f.note"></p><div class="mt-2.5 flex items-center justify-between gap-2">
+                  <a :href="f.url" target="_blank" rel="noopener noreferrer" style="color:#86efac;font-size:11px" x-text="f.source + ' ↗'"></a>
                   <div class="flex shrink-0 gap-1">
                     <button @click="openImages(f.cat + ' animals')" class="grid h-6 w-6 place-items-center rounded-md text-white/40 transition hover:bg-white/10 hover:text-white" title="Find imagery">
                       <svg class="h-3.5 w-3.5"><use href="#i-image"></use></svg>
@@ -237,32 +242,6 @@
             </template>
           </div>
 
-          <div x-show="searched" class="space-y-2.5">
-            <div class="flex items-center gap-2 pt-1">
-              <div class="h-px flex-1 bg-white/10"></div>
-              <span class="label">Research index</span>
-              <div class="h-px flex-1 bg-white/10"></div>
-            </div>
-            <template x-for="f in webFacts" :key="f.id">
-              <article class="card fade-up p-3.5">
-                <div class="flex gap-3">
-                  <img x-show="f.thumb" :src="f.thumb" class="h-14 w-14 shrink-0 rounded-lg object-cover" alt="">
-                  <div class="min-w-0 flex-1">
-                    <p class="text-[12.5px] leading-snug text-white/75" x-text="f.text"></p>
-                    <div class="mt-2 flex items-center justify-between gap-2">
-                      <a :href="f.url" target="_blank" rel="noopener" class="flex items-center gap-1 truncate text-[10px] font-semibold uppercase tracking-wider text-emerald-300 hover:underline">
-                        <svg class="h-3 w-3 shrink-0"><use href="#i-external"></use></svg>
-                        <span class="truncate" x-text="f.source + (f.url ? '' : ' · review source')"></span>
-                      </a>
-                      <button @click="addFact(f)" class="grid h-6 w-6 shrink-0 place-items-center rounded-md bg-white/10 text-white transition hover:bg-white hover:text-zinc-950">
-                        <svg class="h-3.5 w-3.5"><use href="#i-plus"></use></svg>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </article>
-            </template>
-          </div>
         </div>
 
         <!-- STUDIO -->
@@ -307,6 +286,13 @@
                 <label class="label">Handle</label>
                 <input :value="design.brand" @input="setBrand($event.target.value)" type="text" class="field" placeholder="@yourhandle">
               </div>
+            </div>
+            <div class="space-y-1.5">
+              <label class="label" for="amp-source-url">Source URL</label>
+              <input id="amp-source-url" x-model.trim="design.sourceUrl" type="url" class="field" placeholder="https://…" @input="activeProject.updatedAt = Date.now()">
+              <a x-show="validSourceUrl()" :href="validSourceUrl() ? design.sourceUrl : null" target="_blank" rel="noopener noreferrer" class="text-sm" style="color:#86efac">Open evidence ↗</a>
+              <p x-show="design.sourceUrl && !validSourceUrl()" class="text-xs" style="color:#fca5a5">Enter a valid HTTPS source URL.</p>
+              <p class="text-xs text-white/35">Included in your social caption. Verify edited claims before publishing.</p>
             </div>
           </div>
 
@@ -438,12 +424,6 @@
                   <button @click="openImages(c)" class="chip" x-text="c"></button>
                 </template>
               </div>
-            </div>
-
-            <div class="space-y-1.5">
-              <label class="label">Handle</label>
-              <input :value="design.brand" @input="setBrand($event.target.value)" type="text" class="field" placeholder="@yourhandle">
-              <p class="text-[10.5px] leading-relaxed text-white/35">Displayed in the top-right of your graphic. Clear the field to hide it.</p>
             </div>
           </div>
         </div>
@@ -631,7 +611,28 @@
 
 </div>
 
+    <script src="dist/script.js"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js').then(reg => {
+          reg.addEventListener('updatefound', () => {
+            const newSW = reg.installing;
+            newSW.addEventListener('statechange', () => {
+              if (newSW.state === 'installed' && navigator.serviceWorker.controller) {
+                // Notify the user and reload if they confirm
+                if (confirm('A new version is available. Reload now?')) {
+                  window.location.reload();
+                }
+              }
+            });
+          });
+        });
 
-<script src="dist/script.js"></script>
+        // Ensure immediate activation of a new service worker
+        navigator.serviceWorker.ready.then(registration => {
+          registration.active.postMessage({ type: 'SKIP_WAITING' });
+        });
+      }
+    </script>
   </body>
 </html>

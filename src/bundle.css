@@ -2118,3 +2118,138 @@
   .amp-header .amp-header-actions { grid-column: 3; grid-row: 1; }
   .amp-header .amp-header-ratios { grid-column: 1 / -1; grid-row: 2; justify-content: center; }
 }
+
+/* Accessible touch controls: unlayered rules override utility hover colors. */
+.chip,.seg {min-height:48px;padding:10px 14px;font-size:13px;color:#d4d4d8;line-height:1.25;touch-action:manipulation;}
+.chip.chip-active,.chip.chip-active:hover,.chip.chip-active:focus,.seg.seg-active,.seg.seg-active:hover,.seg.seg-active:focus {background:#fff;color:#18181b;border-color:#fff;}
+.chip:not(.chip-active):hover,.seg:not(.seg-active):hover {color:#fff;}
+.chip {margin-inline-end:4px;}
+.icon-btn,.btn-primary,.btn-soft {min-height:48px;touch-action:manipulation;}
+.icon-btn {width:48px;height:48px;min-width:48px;}
+.icon-btn svg,.amp-header-actions .btn-primary svg {width:20px;height:20px;}
+.amp-header-actions {gap:8px;}
+.amp-project>button,.amp-project button {min-height:48px;}
+.amp-ratio-picker {gap:4px;padding:4px;}
+.amp-ratio-picker button {min-width:48px;min-height:48px;font-size:13px;padding:8px 12px;touch-action:manipulation;}
+.amp-ratio-picker button[aria-pressed="true"] {background:#fff;color:#18181b;}
+.amp-mobile-nav>div {gap:8px;padding:4px 8px;}
+.amp-mobile-nav button {min-height:60px;justify-content:center;border-radius:12px;color:#b0b0b8;touch-action:manipulation;}
+.amp-mobile-nav button[aria-current="page"] {background:#27272a;color:#fff;}
+.amp-mobile-nav button span {font-size:11px;}
+button:focus-visible,a.icon-btn:focus-visible {outline:2px solid #34d399;outline-offset:2px;}
+@media(max-width:767px){
+ .amp-header {display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;padding:8px;}
+ .amp-header .amp-brand {display:flex;grid-column:1;grid-row:1;}
+ .amp-header .amp-project {grid-column:2;grid-row:1;margin:0;}
+ .amp-header .amp-header-actions {grid-column:1/-1;grid-row:2;display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:0;}
+ .amp-header-actions .icon-btn,.amp-header-actions .btn-primary {width:48px;height:48px;min-width:48px;padding:0;}
+ .amp-header-actions .amp-force-save {display:none;}
+ .amp-header .amp-header-ratios {grid-column:1/-1;grid-row:3;justify-content:center;}
+ .amp-header-ratios .amp-ratio-picker {gap:4px;padding:4px;}
+ .amp-header-ratios button {padding:8px 12px;font-size:13px;}
+}
+@media(min-width:768px) and (max-width:1100px){.amp-header{flex-wrap:wrap;}.amp-header-ratios{order:3;flex-basis:100%;}}
+
+/* Compact workspace: keep primary targets large, move secondary actions into a menu. */
+.amp-header .amp-more {position:relative;flex:none;}
+.amp-more-menu {position:absolute;right:0;top:calc(100% + 6px);width:min(240px,85vw);padding:5px;background:#202024;border:1px solid #44444a;border-radius:12px;box-shadow:0 12px 36px #0009;z-index:60;}
+.amp-more-menu button,.amp-more-menu a {display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 12px;text-align:left;color:#eee;font-size:13px;border-radius:7px;text-decoration:none;}
+.amp-more-menu button:hover,.amp-more-menu a:hover {background:#35353b;}
+.amp-header .amp-header-actions {gap:6px;flex-wrap:nowrap;}
+.chip {min-height:36px;padding:6px 11px;margin-inline-end:0;font-size:12px;}
+.seg {min-height:40px;padding:6px 10px;}
+@media(max-width:767px){
+ .amp-header {display:flex;flex-wrap:nowrap;gap:6px;padding:5px 8px;}
+ .amp-header .amp-project {flex:1 1 0;min-width:0;}
+ .amp-header .amp-project>button {min-height:44px;}
+ .amp-header .amp-header-actions {margin:0;flex:0 0 auto;gap:6px;}
+ .amp-header-actions .icon-btn,.amp-header-actions .btn-primary {width:44px;height:44px;min-width:44px;min-height:44px;}
+ .amp-header .amp-header-ratios {display:none;}
+ .amp-mobile-ratios {display:flex;justify-content:center;padding:4px 8px;flex:none;}
+ .amp-mobile-ratios .amp-ratio-picker {padding:2px;gap:2px;}
+ .amp-mobile-ratios .amp-ratio-picker button {min-width:44px;min-height:34px;padding:4px 8px;font-size:12px;}
+ .amp-workspace.amp-browse .amp-main {display:none;}
+ .amp-workspace.amp-browse .amp-panel {flex:1 1 0;border-radius:0;border-top:0;}
+ .amp-workspace.amp-browse .amp-panel-handle {display:none;}
+ .amp-panel-handle {height:20px;}
+ .amp-mobile-nav>div {gap:4px;padding:2px 5px;}
+ .amp-mobile-nav button {min-height:48px;padding:4px 0;gap:2px;border-radius:8px;}
+ .amp-mobile-nav button span {font-size:10px;}
+ .amp-panel-scroll {padding:12px;}
+}
+@media(min-width:768px){.amp-mobile-ratios {display:none;}.amp-header {display:flex;flex-wrap:nowrap;}.amp-header .amp-header-ratios {order:0;flex:1 1 auto;}.amp-header-ratios .amp-ratio-picker button {min-height:36px;min-width:40px;padding:4px 8px;}}
+
+/* Workspace interaction and density */
+.amp-mobile-nav button[aria-current="page"]{background:transparent;color:#6ee7b7;}
+.amp-mobile-nav button{position:relative;min-height:48px;}
+.amp-mobile-nav button[aria-current="page"]:before{content:"";position:absolute;top:0;width:24px;height:2px;border-radius:2px;background:#6ee7b7;}
+.amp-panel-scroll .label{color:#a1a1aa;letter-spacing:.06em;}
+.amp-panel-scroll .field{font-size:14px;}
+.amp-panel-handle{cursor:pointer;}
+.amp-preview-toggle{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 10px;color:#d4d4d8;font-size:12px;border-radius:8px;}
+.amp-preview-toggle:hover{background:#27272a;color:white;}
+@media(max-width:767px){
+ .amp-mobile-ratios{align-items:center;justify-content:space-between;gap:8px;padding:3px 10px;}
+ .amp-mobile-ratios select{background:#202024;color:#f4f4f5;border:1px solid #39393e;border-radius:8px;min-height:40px;padding:0 12px;font-size:13px;}
+ .amp-panel-handle{height:32px;}
+ .amp-panel-scroll{padding:12px 14px 20px;}
+ .amp-panel-scroll>div>div:first-child>p{color:#a1a1aa;}
+ .amp-panel-scroll .space-y-4>:not(:last-child){margin-bottom:12px;}
+ .amp-workspace.amp-browse .amp-panel{background:#101013;}
+ .amp-mobile-nav>div{padding:0 5px;}
+}
+
+/* Persistent canvas: one navbar, one shared workspace. */
+.amp-header .amp-header-ratios{display:flex;flex:0 0 auto;order:0;margin:0;align-items:center;gap:4px;}
+.amp-header-ratios select{min-height:44px;max-width:76px;padding:0 5px;background:#202024;color:#fafafa;border:1px solid #39393e;border-radius:9px;font-size:13px;}
+.amp-header-ratios .amp-preview-toggle{width:44px;min-height:44px;padding:0;justify-content:center;border:1px solid #39393e;background:#202024;}
+.amp-header .amp-project{flex:1 1 0;min-width:0;}
+.amp-header .amp-project>button{max-width:100%;}
+.amp-stage-footer{display:none;}
+@media(max-width:767px){
+ .amp-header{gap:5px;padding:5px 7px;}
+ .amp-header .amp-brand{display:none;}
+ .amp-workspace .amp-main{display:flex;flex:1 1 0;min-height:0;}
+ .amp-workspace .amp-panel{flex:0 0 var(--amp-panel-height,48%);max-height:calc(100% - 112px);border-top:1px solid #303035;border-radius:14px 14px 0 0;}
+ .amp-workspace .amp-panel-handle{display:flex;height:24px;}
+ .amp-header .amp-header-actions{gap:5px;}
+ .amp-panel-scroll{padding:10px 12px 16px;}
+}
+@media(max-width:340px){.amp-header-ratios .amp-preview-toggle{display:none;}.amp-header .amp-project>button{padding-inline:5px;}}
+
+/* Compact brand and consistent overflow icons */
+.amp-more-menu svg{width:18px;height:18px;flex:0 0 18px;color:#a1a1aa;}
+.amp-more-menu a svg{color:#6ee7b7;}
+.amp-more-menu button:focus-visible,.amp-more-menu a:focus-visible{outline:2px solid #6ee7b7;outline-offset:-2px;}
+@media(max-width:767px){.amp-header .amp-brand{display:flex;flex:0 0 auto;gap:0;}.amp-header .amp-brand>div:first-child{width:30px;height:30px;}.amp-header .amp-brand>div:nth-child(2){display:none;}.amp-header .amp-project{margin:0;}.amp-header .amp-header-ratios{gap:4px;}.amp-header .amp-project>button{padding-inline:5px;}}
+@media(max-width:380px){.amp-header-ratios .amp-preview-toggle{display:none;}.amp-header .amp-brand>div:first-child{width:28px;height:28px;}.amp-header{gap:4px;padding-inline:5px;}}
+
+/* Responsive workspace: explicit layout rules independent of utility breakpoints. */
+.amp-header{display:flex;flex-wrap:nowrap;gap:6px;padding:6px 10px;min-width:0;}
+.amp-header .amp-brand{display:flex;flex:none;}
+.amp-header .amp-project{flex:1 1 0;min-width:0;}
+.amp-header .amp-header-ratios,.amp-header .amp-header-actions{flex:0 0 auto;order:0;}
+.amp-workspace{display:flex;flex-direction:column;min-height:0;}
+.amp-workspace .amp-rail{display:none;}
+.amp-mobile-nav{display:block;}
+.amp-mobile-nav>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));}
+.amp-workspace .amp-main{display:flex;order:1;flex:1 1 0;min-height:0;min-width:0;height:auto;background:#09090b;}
+.amp-workspace .amp-panel{order:2;width:auto;min-width:0;min-height:0;flex:0 0 var(--amp-panel-height,48%);max-height:calc(100% - 100px);padding-right:0;border-right:0;border-top:1px solid #303035;border-radius:14px 14px 0 0;}
+.amp-workspace .amp-panel-handle{position:static;width:auto;height:24px;border:0;cursor:ns-resize;}
+.amp-workspace .amp-panel-handle span{width:44px;height:4px;}
+.amp-panel-scroll{padding:12px 14px 16px;}
+.amp-header .amp-brand>div:nth-child(2){display:none;}
+.amp-header .amp-brand>div:first-child{width:30px;height:30px;}
+@media (min-width:900px) and (orientation:landscape), (min-width:1100px){
+ .amp-workspace{display:grid;grid-template-columns:72px clamp(260px,var(--amp-panel-width,340px),42vw) minmax(0,1fr);grid-template-rows:minmax(0,1fr);}
+ .amp-workspace.amp-collapsed{grid-template-columns:72px 0 minmax(0,1fr);}
+ .amp-workspace .amp-rail{display:flex;grid-column:1;grid-row:1;width:auto;}
+ .amp-mobile-nav{display:none;}
+ .amp-workspace .amp-main{grid-column:3;grid-row:1;height:100%;background:#18181b;}
+ .amp-workspace .amp-panel{grid-column:2;grid-row:1;max-height:none;border-radius:0;border-top:0;border-right:1px solid #303035;padding-right:14px;}
+ .amp-workspace .amp-panel-handle{position:absolute;right:0;top:0;bottom:0;width:14px;height:auto;cursor:ew-resize;border-left:1px solid #303035;}
+ .amp-workspace .amp-panel-handle span{width:3px;height:44px;}
+ .amp-header .amp-brand>div:nth-child(2){display:block;}
+ .amp-header .amp-brand>div:first-child{width:36px;height:36px;}
+}
+@media(max-width:380px){.amp-header{gap:4px;padding-inline:5px;}.amp-header .amp-brand>div:first-child{width:28px;height:28px;}}

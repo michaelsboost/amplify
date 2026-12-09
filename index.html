@@ -45,7 +45,16 @@
 </head>
   <body>
     
-<div x-data="amplify()" x-cloak="" x-effect="queueSave()" class="min-h-screen text-white antialiased" style="background:#09090b">
+<div x-data="amplify()" x-cloak="" x-effect="queueSave()" class="min-h-screen text-white antialiased" style="background:#09090b"><section x-show="publishOpen" x-cloak style="position:fixed;inset:0;z-index:1000;background:#09090bee;overflow:auto;padding:16px" @keydown.escape.window="if(!videoBusy)publishOpen=false">
+<div style="max-width:760px;margin:auto;background:#18181b;border:1px solid #3f3f46;border-radius:18px;padding:18px;display:grid;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-size:22px;font-weight:800">Preview &amp; publish</h2><button class="btn-soft" :disabled="videoBusy" @click="publishOpen=false">Close</button></div>
+<label>Evidence URL<input class="field" style="width:100%;background:#27272a;padding:10px;border-radius:8px" type="url" x-model="design.sourceUrl" placeholder="https://…"></label><a x-show="design.sourceUrl && design.sourceUrl.startsWith('https://')" :href="design.sourceUrl.startsWith('https://')?design.sourceUrl:'#'" target="_blank" rel="noopener noreferrer" style="color:#86efac">Open evidence ↗</a>
+<p style="font-size:12px;color:#a1a1aa">Edited claims and custom sources require independent review. The main canvas is your image preview.</p>
+<button class="btn-primary" @click="exportPNG()" :disabled="videoBusy">Export PNG + caption</button><button class="btn-soft" @click="exportPNG('jpeg')" :disabled="videoBusy">Export JPEG + caption</button>
+<button class="btn-soft" @click="printGraphic()">Print graphic</button><h3 style="font-size:18px;font-weight:700">Video studio</h3><p style="font-size:12px;color:#a1a1aa">Upload real footage you have permission to edit. Video stays in this session. Choose original audio, timed text and fade. MP4 when supported, otherwise WebM.</p>
+<input type="file" accept="video/mp4,video/webm,video/*" @change="setVideo($event)" :disabled="videoBusy"><a href="https://commons.wikimedia.org/wiki/Category:Videos" target="_blank" rel="noopener noreferrer" style="color:#86efac">Find licensed footage on Wikimedia Commons ↗</a>
+<div style="display:grid;gap:8px"><label>Search reusable footage <input class="field" x-model="footageQuery" @keydown.enter.prevent="searchFootage()"></label><button class="btn-soft" @click="searchFootage()" :disabled="videoBusy">Search Wikimedia Commons</button><p x-text="footageStatus"></p><template x-for="f in footageResults" :key="f.page"><div><a :href="f.page" target="_blank" rel="noopener" x-text="f.title+' · '+f.license"></a> <button class="btn-soft" @click="useFootage(f)" :disabled="videoBusy">Use footage</button></div></template></div><div x-show="videoUrl" style="display:grid;gap:10px"><video id="ampVideo" :src="videoUrl||null" muted playsinline preload="metadata" style="max-height:100px;width:100%;background:#000" controls></video><label>Footage credit / license / URL<input style="width:100%;background:#27272a;padding:10px" x-model="videoCredit" :disabled="videoBusy"></label><div style="display:flex;gap:12px"><label>Start (seconds)<input style="width:100%;background:#27272a;padding:8px" type="number" min="0" x-model.number="videoStart" :disabled="videoBusy"></label><label>Length (seconds)<input style="width:100%;background:#27272a;padding:8px" type="number" min="0.1" x-model.number="videoLength" :disabled="videoBusy"></label></div><div style="display:grid;gap:8px"><label><input type="checkbox" x-model="videoAudio" :disabled="videoBusy"> Preserve original audio</label><label>Format <select x-model="videoFormat" :disabled="videoBusy"><option value="auto">Automatic</option><option value="mp4">MP4</option><option value="webm">WebM</option></select></label><label>Timed text <input class="field" x-model="videoText" :disabled="videoBusy"></label><label>Text starts (s) <input type="number" min="0" x-model.number="videoTextStart" :disabled="videoBusy"></label><label>Text ends (s) <input type="number" min="0" x-model.number="videoTextEnd" :disabled="videoBusy"></label><label>Fade in/out (s) <input type="number" min="0" step="0.1" x-model.number="videoFade" :disabled="videoBusy"></label></div><canvas id="ampVideoCanvas" style="width:100%;max-height:55vh;object-fit:contain;background:#000"></canvas><progress max="100" :value="videoProgress" style="width:100%"></progress><div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn-soft" @click="runVideo(false)" :disabled="videoBusy">Play composed preview</button><button class="btn-primary" @click="runVideo(true)" :disabled="videoBusy">Export video</button><button class="btn-soft" @click="videoStop=true" x-show="videoBusy">Cancel</button><button class="btn-soft" @click="clearVideo()" :disabled="videoBusy">Remove footage</button></div></div>
+<h3 style="font-size:18px;font-weight:700">Social caption</h3><div style="display:flex;gap:10px"><select x-model="platform" style="background:#27272a;padding:8px"><option>TikTok</option><option>Instagram</option><option>YouTube</option><option>Facebook</option></select><select x-model="tone" style="background:#27272a;padding:8px"><option>Direct</option><option>Educational</option><option>Emotional</option></select></div><label>Suggested title</label><p x-text="postTitle()" style="font-weight:700"></p><label>Suggested body + hashtags</label><textarea readonly :value="postBody()" rows="9" style="width:100%;background:#27272a;padding:12px;border-radius:8px"></textarea><button class="btn-primary" @click="copyPost()">Copy title, body &amp; tags</button></div></section>
 
 <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
   <div class="absolute -left-40 -top-40 h-[36rem] w-[36rem] rounded-full blur-[130px]" style="background:rgba(16,185,129,.18)"></div>
@@ -125,30 +134,8 @@
       </div>
     </div>
 
-    <div class="amp-header-ratios"><div class="amp-ratio-picker no-bar flex gap-1 overflow-x-auto rounded-xl border border-white/10 bg-white/5 p-1">
-          <template x-for="r in RATIOS" :key="r.id">
-            <button @click="design.ratio = r.id; activeProject.updatedAt = Date.now()" class="rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition" :class="design.ratio===r.id ? 'bg-white text-zinc-950' : 'text-white/45 hover:text-white'" x-text="r.id"></button>
-          </template>
-        </div></div>
-    <div class="amp-header-actions ml-auto flex items-center gap-1.5 md:gap-2">
-      <a class="icon-btn amp-donate" href="https://michaelsboost.com/donate" target="_blank" rel="noopener noreferrer" title="Donate" aria-label="Donate to support Amplify"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg></a>
-      <button type="button" class="icon-btn" @click="shareApp()" title="Share Amplify" aria-label="Share Amplify"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.5 6.6-4M8.7 13.5l6.6 4"/></svg></button>
-
-      <div class="hidden items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3 py-1.5 text-[11px] font-semibold text-white/50 lg:flex">
-        <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-        Autosaved
-      </div>
-      <button class="icon-btn" @click="togglePanel()" :aria-expanded="panelOpen" aria-controls="amp-inspector" :title="panelOpen ? 'Hide panel' : 'Show panel'" aria-label="Toggle editing panel"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M3 15h18M9 18h6"></path></svg></button><button class="icon-btn" @click="shuffle()" title="Remix">
-            <svg class="h-4 w-4"><use href="#i-refresh"></use></svg>
-          </button>
-      <button class="amp-force-save icon-btn" @click="persistAll(); toast('Saved')" title="Force save">
-        <svg class="h-4 w-4"><use href="#i-save"></use></svg>
-      </button>
-      <button class="btn-primary" @click="exportPNG()">
-        <svg class="h-4 w-4"><use href="#i-download"></use></svg>
-        <span class="hidden sm:inline">Export</span>
-      </button>
-    </div>
+    <div class="amp-header-ratios"><select aria-label="Artwork aspect ratio" x-model="design.ratio" @change="activeProject.updatedAt=Date.now()"><template x-for="r in RATIOS" :key="r.id"><option :value="r.id" :selected="design.ratio===r.id" x-text="r.id"></option></template></select><button class="amp-preview-toggle" @click="panelOpen ? togglePanel() : selectPanel(mode,false)" :aria-expanded="panelOpen" aria-controls="amp-inspector" :aria-label="panelOpen ? 'Expand canvas' : 'Show tools'" :title="panelOpen ? 'Expand canvas' : 'Show tools'"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path x-show="panelOpen" d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/><path x-show="!panelOpen" d="M3 3h18v18H3zM3 15h18"/></svg></button></div>
+    <div class="amp-header-actions flex items-center"><div class="amp-more" x-data="{more:false}" @keydown.escape.window="more=false"><button class="icon-btn" @click="more=!more" :aria-expanded="more" aria-label="More actions" title="More actions"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="amp-more-menu" x-show="more" x-cloak @click.away="more=false"><button @click="selectPanel('studio',false);more=false"><svg aria-hidden="true"><use href="#i-sparkles"></use></svg><span>Open studio</span></button><button @click="togglePanel();more=false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 15h18"/></svg><span>Toggle tools / expand canvas</span></button><button @click="shuffle();more=false"><svg aria-hidden="true"><use href="#i-refresh"></use></svg><span>Remix design</span></button><button @click="persistAll();toast('Saved');more=false"><svg aria-hidden="true"><use href="#i-save"></use></svg><span>Save project</span></button><button @click="shareApp();more=false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.5 6.6-4m-6.6 7 6.6 4"/></svg><span>Share Amplify</span></button><a href="https://michaelsboost.com/donate" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0l-1 1-1-1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg><span>Support Amplify</span></a></div></div><button class="btn-primary" @click="publishOpen=true" aria-label="Export" title="Export"><svg class="h-4 w-4"><use href="#i-download"></use></svg><span class="hidden sm:inline">Export</span></button></div>
   </header>
 
   <div :class="{'amp-collapsed': !panelOpen}" :style="`--amp-panel-width:${panelWidth}px;--amp-panel-height:${panelHeight}%`" class="amp-workspace flex min-h-0 flex-1 flex-col md:flex-row">
@@ -160,7 +147,7 @@
         {id:'studio',   icon:'i-sparkles', label:'Studio'},
         {id:'projects', icon:'i-layers',  label:'Projects'}
       ]" :key="item.id">
-        <button @click="selectPanel(item.id)" class="group relative grid h-11 w-11 place-items-center rounded-2xl transition" :class="panelOpen &amp;&amp; mode===item.id ? 'bg-gradient-to-br from-emerald-500 to-lime-400 text-zinc-950 shadow-lg shadow-emerald-600/30' : 'text-white/40 hover:bg-white/5 hover:text-white'">
+        <button @click="selectPanel(item.id,true)" class="group relative grid h-11 w-11 place-items-center rounded-2xl transition" :class="panelOpen &amp;&amp; mode===item.id ? 'bg-gradient-to-br from-emerald-500 to-lime-400 text-zinc-950 shadow-lg shadow-emerald-600/30' : 'text-white/40 hover:bg-white/5 hover:text-white'">
           <svg class="h-5 w-5"><use :href="'#'+item.icon"></use></svg>
           <span class="amp-nav-label pointer-events-none absolute left-full z-50 ml-2 whitespace-nowrap rounded-lg border border-white/10 bg-zinc-800 px-2.5 py-1 text-[11px] font-semibold text-white opacity-0 shadow-xl transition group-hover:opacity-100" x-text="item.label"></span>
         </button>
@@ -171,6 +158,7 @@
     <!-- STAGE -->
     <main class="amp-main order-1 flex h-[42vh] shrink-0 flex-col md:order-3 md:h-auto md:min-w-0 md:flex-1">
 
+      
       <div id="stage" class="relative min-h-0 flex-1 overflow-hidden">
         <div id="artboard" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/10 transition-[width,height] duration-300" :style="artStyle()">
 
@@ -183,20 +171,20 @@
 
     <!-- PANEL -->
     <section id="amp-inspector" x-show="panelOpen" class="amp-panel order-2 flex min-h-0 flex-1 flex-col overflow-y-auto border-white/10 md:order-2 md:w-[380px] md:flex-none md:border-r">
-      <div class="amp-panel-handle" role="separator" tabindex="0" :aria-orientation="desktopPanel() ? 'vertical' : 'horizontal'" aria-label="Resize editing panel" @pointerdown="startPanelResize($event)" @pointermove="movePanelResize($event)" @pointerup="endPanelResize($event)" @pointercancel="endPanelResize($event)" @lostpointercapture="endPanelResize($event)" @keydown="panelKey($event)" @dblclick="resetPanelSize()"><span></span></div>
+      <div class="amp-panel-handle" role="button" tabindex="0" aria-label="Hide editing panel; drag to resize" @pointerdown="startPanelResize($event)" @pointermove="movePanelResize($event)" @pointerup="endPanelResize($event)" @pointercancel="cancelPanelResize($event)" @lostpointercapture="cancelPanelResize($event)" @keydown="panelKey($event)"><span></span></div>
       <div class="amp-panel-scroll space-y-5 p-4 pb-8 md:p-5">
 
         <!-- DISCOVER -->
         <div x-show="mode==='discover'" x-transition.opacity="" class="space-y-4">
           <div>
             <h2 class="font-display text-xl font-bold tracking-tight">Discover</h2>
-            <p class="mt-0.5 text-xs text-white/40">Facts, research &amp; stats for vegan advocacy.</p>
+            <p class="mt-0.5 text-xs text-white/40">Search curated facts with direct evidence links.</p>
           </div>
 
           <div class="flex gap-2">
             <div class="relative flex-1">
               <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white/30"><use href="#i-search"></use></svg>
-              <input x-model="q" @keydown.enter.prevent="searchWeb()" type="text" class="field field-search" placeholder="Search vegan research…">
+              <input x-model="q" type="text" class="field field-search" placeholder="Search verified facts…">
             </div>
             <button class="icon-btn" @click="surprise()" title="Surprise me">
               <svg class="h-4 w-4"><use href="#i-zap"></use></svg>
@@ -204,16 +192,11 @@
           </div>
 
           <div class="no-bar -mx-1 flex gap-1.5 overflow-x-auto px-1">
-            <template x-for="c in ['All','Animals','Environment','Health','Food','Ethics']" :key="c">
-              <button @click="cat = c" class="chip" :class="cat===c ? 'chip-active' : ''" x-text="c"></button>
+            <template x-for="c in ['All',...new Set(FACTS.map(f=>f.cat))]" :key="c">
+              <button @click="cat = c" :aria-pressed="cat===c" class="chip" :class="cat===c ? 'chip-active' : ''" x-text="c"></button>
             </template>
           </div>
 
-          <button class="btn-soft w-full" @click="searchWeb()" :disabled="searching">
-            <svg class="h-4 w-4" x-show="!searching"><use href="#i-book"></use></svg>
-            <svg class="h-4 w-4 animate-spin" x-show="searching" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9" stroke-opacity=".25"></circle><path d="M21 12a9 9 0 0 0-9-9" stroke-linecap="round"></path></svg>
-            <span x-text="searching ? 'Searching research…' : 'Search the research index'"></span>
-          </button>
 
           <div class="space-y-2.5">
             <template x-for="f in filteredFacts()" :key="f.id">
@@ -226,8 +209,8 @@
                 </div>
                 <p class="mt-2 font-display text-[22px] font-extrabold leading-none tracking-tight text-white" x-text="f.stat"></p>
                 <p class="mt-1.5 text-[12.5px] leading-snug text-white/60" x-text="f.text"></p>
-                <div class="mt-2.5 flex items-center justify-between gap-2">
-                  <span class="truncate text-[10px] font-medium uppercase tracking-wider text-white/30" x-text="f.source + (f.url ? '' : ' · review source')"></span>
+                <p style="font-size:11px;color:#a1a1aa" x-text="f.scope + ' · ' + f.note"></p><div class="mt-2.5 flex items-center justify-between gap-2">
+                  <a :href="f.url" target="_blank" rel="noopener noreferrer" style="color:#86efac;font-size:11px" x-text="f.source + ' ↗'"></a>
                   <div class="flex shrink-0 gap-1">
                     <button @click="openImages(f.cat + ' animals')" class="grid h-6 w-6 place-items-center rounded-md text-white/40 transition hover:bg-white/10 hover:text-white" title="Find imagery">
                       <svg class="h-3.5 w-3.5"><use href="#i-image"></use></svg>
@@ -238,32 +221,6 @@
             </template>
           </div>
 
-          <div x-show="searched" class="space-y-2.5">
-            <div class="flex items-center gap-2 pt-1">
-              <div class="h-px flex-1 bg-white/10"></div>
-              <span class="label">Research index</span>
-              <div class="h-px flex-1 bg-white/10"></div>
-            </div>
-            <template x-for="f in webFacts" :key="f.id">
-              <article class="card fade-up p-3.5">
-                <div class="flex gap-3">
-                  <img x-show="f.thumb" :src="f.thumb" class="h-14 w-14 shrink-0 rounded-lg object-cover" alt="">
-                  <div class="min-w-0 flex-1">
-                    <p class="text-[12.5px] leading-snug text-white/75" x-text="f.text"></p>
-                    <div class="mt-2 flex items-center justify-between gap-2">
-                      <a :href="f.url" target="_blank" rel="noopener" class="flex items-center gap-1 truncate text-[10px] font-semibold uppercase tracking-wider text-emerald-300 hover:underline">
-                        <svg class="h-3 w-3 shrink-0"><use href="#i-external"></use></svg>
-                        <span class="truncate" x-text="f.source + (f.url ? '' : ' · review source')"></span>
-                      </a>
-                      <button @click="addFact(f)" class="grid h-6 w-6 shrink-0 place-items-center rounded-md bg-white/10 text-white transition hover:bg-white hover:text-zinc-950">
-                        <svg class="h-3.5 w-3.5"><use href="#i-plus"></use></svg>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </article>
-            </template>
-          </div>
         </div>
 
         <!-- STUDIO -->
@@ -275,7 +232,7 @@
 
           <div class="flex gap-1 rounded-xl border border-white/10 bg-white/5 p-1">
             <template x-for="t in [{id:'content',label:'Content'},{id:'style',label:'Style'},{id:'image',label:'Image'}]" :key="t.id">
-              <button @click="studioTab = t.id" class="seg" :class="studioTab===t.id ? 'seg-active' : ''" x-text="t.label"></button>
+              <button @click="studioTab = t.id" :aria-pressed="studioTab===t.id" class="seg" :class="studioTab===t.id ? 'seg-active' : ''" x-text="t.label"></button>
             </template>
           </div>
 
@@ -308,6 +265,13 @@
                 <label class="label">Handle</label>
                 <input :value="design.brand" @input="setBrand($event.target.value)" type="text" class="field" placeholder="@yourhandle">
               </div>
+            </div>
+            <div class="space-y-1.5">
+              <label class="label" for="amp-source-url">Source URL</label>
+              <input id="amp-source-url" x-model.trim="design.sourceUrl" type="url" class="field" placeholder="https://…" @input="activeProject.updatedAt = Date.now()">
+              <a x-show="validSourceUrl()" :href="validSourceUrl() ? design.sourceUrl : null" target="_blank" rel="noopener noreferrer" class="text-sm" style="color:#86efac">Open evidence ↗</a>
+              <p x-show="design.sourceUrl && !validSourceUrl()" class="text-xs" style="color:#fca5a5">Enter a valid HTTPS source URL.</p>
+              <p class="text-xs text-white/35">Included in your social caption. Verify edited claims before publishing.</p>
             </div>
           </div>
 
@@ -364,7 +328,7 @@
               <label class="label">Format</label>
               <div class="grid grid-cols-4 gap-1.5">
                 <template x-for="r in RATIOS" :key="r.id">
-                  <button @click="design.ratio = r.id; activeProject.updatedAt = Date.now()" class="rounded-xl border px-1 py-2 transition" :class="design.ratio===r.id ? 'border-white/60 bg-white/10' : 'border-white/10 bg-white/5 hover:bg-white/10'">
+                  <button @click="design.ratio = r.id; activeProject.updatedAt = Date.now()" :aria-pressed="design.ratio===r.id" class="rounded-xl border px-1 py-2 transition" :class="design.ratio===r.id ? 'border-white/60 bg-white/10' : 'border-white/10 bg-white/5 hover:bg-white/10'">
                     <span class="block text-[10px] font-bold text-white/80" x-text="r.id"></span>
                     <span class="block text-[8px] uppercase tracking-wide text-white/30" x-text="r.name"></span>
                   </button>
@@ -439,12 +403,6 @@
                   <button @click="openImages(c)" class="chip" x-text="c"></button>
                 </template>
               </div>
-            </div>
-
-            <div class="space-y-1.5">
-              <label class="label">Handle</label>
-              <input :value="design.brand" @input="setBrand($event.target.value)" type="text" class="field" placeholder="@yourhandle">
-              <p class="text-[10.5px] leading-relaxed text-white/35">Displayed in the top-right of your graphic. Clear the field to hide it.</p>
             </div>
           </div>
         </div>
@@ -537,14 +495,14 @@
   </div>
 
   <!-- MOBILE NAV -->
-  <nav class="z-40 shrink-0 border-t border-white/10 bg-zinc-950/90 backdrop-blur-xl md:hidden" style="padding-bottom:env(safe-area-inset-bottom)">
+  <nav class="amp-mobile-nav z-40 shrink-0 border-t border-white/10 bg-zinc-950/90 backdrop-blur-xl md:hidden" style="padding-bottom:env(safe-area-inset-bottom)">
     <div class="grid grid-cols-3">
       <template x-for="item in [
         {id:'discover', icon:'i-compass', label:'Discover'},
         {id:'studio',   icon:'i-sparkles', label:'Studio'},
         {id:'projects', icon:'i-layers',  label:'Projects'}
       ]" :key="item.id">
-        <button @click="selectPanel(item.id)" class="flex flex-col items-center gap-1 py-2.5 transition" :class="panelOpen &amp;&amp; mode===item.id ? 'text-white' : 'text-white/35'">
+        <button @click="selectPanel(item.id,true)" :aria-current="panelOpen && mode===item.id ? 'page' : null" class="flex flex-col items-center gap-1 py-2.5 transition" :class="panelOpen &amp;&amp; mode===item.id ? 'text-white' : 'text-white/35'">
           <svg class="h-5 w-5"><use :href="'#'+item.icon"></use></svg>
           <span class="text-[9px] font-bold uppercase tracking-wider" x-text="item.label"></span>
         </button>
@@ -633,7 +591,6 @@
 </div>
 
     <script src="dist/script.js"></script>
-    <script src="https://storage.googleapis.com/workbox-cdn/releases/6.4.1/workbox-sw.js"></script>
     <script>
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('./sw.js').then(reg => {
