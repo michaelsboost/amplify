@@ -2121,8 +2121,36 @@
 .amp-image-slider input::-moz-range-progress{height:4px;border-radius:99px;background:#34d399;}
 .amp-image-slider input::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:#f4f4f5;}
 .amp-image-slider input:focus-visible{outline:2px solid #34d399;outline-offset:2px;border-radius:6px;}
+
+/* App sharing and support */
+.amp-header-actions .amp-donate { color: #34d399; text-decoration: none; }
+.amp-header-actions .amp-donate:hover { color: #fff; }
+@media(max-width: 560px) {
+  .amp-header { display: grid; grid-template-columns: auto minmax(0,1fr) auto; }
+  .amp-header .amp-brand { display: flex; grid-column: 1; grid-row: 1; }
+  .amp-header .amp-project { grid-column: 2; grid-row: 1; min-width: 0; }
+  .amp-header .amp-project > button { max-width: 100%; }
+  .amp-header .amp-header-actions { grid-column: 3; grid-row: 1; }
+  .amp-header .amp-header-ratios { grid-column: 1 / -1; grid-row: 2; justify-content: center; }
+}
 </style>
-  </head>
+  <link rel="canonical" href="https://michaelsboost.com/amplify/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Amplify">
+<meta property="og:url" content="https://michaelsboost.com/amplify/">
+<meta property="og:title" content="Amplify — Turn vegan facts into visuals">
+<meta property="og:description" content="Amplify is a free, open-source vegan advocacy studio that transforms facts, research and real-world photography into compelling, shareable graphics without generative AI.">
+<meta property="og:image" content="https://michaelsboost.com/amplify/imgs/promo.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="Amplify promotional banner">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Amplify — Turn vegan facts into visuals">
+<meta name="twitter:description" content="Amplify is a free, open-source vegan advocacy studio that transforms facts, research and real-world photography into compelling, shareable graphics without generative AI.">
+<meta name="twitter:image" content="https://michaelsboost.com/amplify/imgs/promo.png">
+<meta name="twitter:image:alt" content="Amplify promotional banner">
+</head>
   <body>
 <div x-data="amplify()" x-cloak x-effect="queueSave()" class="min-h-screen text-white antialiased" style="background:#09090b">
 
@@ -2221,6 +2249,9 @@
           </template>
         </div></div>
     <div class="amp-header-actions ml-auto flex items-center gap-1.5 md:gap-2">
+      <a class="icon-btn amp-donate" href="https://michaelsboost.com/donate" target="_blank" rel="noopener noreferrer" title="Donate" aria-label="Donate to support Amplify"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg></a>
+      <button type="button" class="icon-btn" @click="shareApp()" title="Share Amplify" aria-label="Share Amplify"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.5 6.6-4M8.7 13.5l6.6 4"/></svg></button>
+
       <div class="hidden items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3 py-1.5 text-[11px] font-semibold text-white/50 lg:flex">
         <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
         Autosaved
@@ -3195,6 +3226,22 @@ function amplify(){
         this.stageW = w; this.stageH = h;
       }
     },
+    async shareApp(){
+      const url = 'https://michaelsboost.com/amplify/';
+      const data = { title: 'Amplify', text: 'Create. Educate. Advocate.', url };
+      if (typeof navigator.share === 'function') {
+        try { await navigator.share(data); return; }
+        catch (error) { if (error && error.name === 'AbortError') return; }
+      }
+      try {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('Clipboard unavailable');
+        await navigator.clipboard.writeText(url);
+        this.toast('Amplify link copied');
+      } catch (error) {
+        window.prompt('Copy the Amplify link:', url);
+      }
+    },
+
     toast(msg){
       this.toastMsg = msg; this.toastShow = true;
       clearTimeout(this._t);

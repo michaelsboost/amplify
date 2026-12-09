@@ -14,20 +14,34 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="msapplication-starturl" content="./index.html">
     <meta name="msapplication-navbutton-color" content="#13171f">
-    <meta property="og:url" content="https://michaelsboost.com/amplify" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Amplify — Turn vegan facts into visuals" />
-    <meta property="og:description" content="Amplify is a free, open-source vegan advocacy studio that transforms facts, research and real-world photography into compelling, shareable graphics without generative AI." />
-    <link rel="shortcut icon" type="image/x-icon" href="imgs/logo.svg">
-    <link rel="icon" type="image/svg+xml" href="imgs/logo.svg" />
-    <link rel="apple-touch-icon" href="imgs/logo.svg">
+<meta property="og:type" content="website" />
+<meta property="og:description" content="Amplify is a free, open-source vegan advocacy studio that transforms facts, research and real-world photography into compelling, shareable graphics without generative AI." />
+    <link rel="shortcut icon" type="image/png" href="imgs/logo.png">
+    <link rel="icon" type="image/png" href="imgs/logo.png" />
+    <link rel="apple-touch-icon" href="imgs/logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800;900&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.10/dist/cdn.min.js"></script>
   
     <link rel="stylesheet" href="src/bundle.css">
-  </head>
+  <link rel="canonical" href="https://michaelsboost.com/amplify/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Amplify">
+<meta property="og:url" content="https://michaelsboost.com/amplify/">
+<meta property="og:title" content="Amplify — Turn vegan facts into visuals">
+<meta property="og:description" content="Amplify is a free, open-source vegan advocacy studio that transforms facts, research and real-world photography into compelling, shareable graphics without generative AI.">
+<meta property="og:image" content="https://michaelsboost.com/amplify/imgs/promo.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="Amplify promotional banner">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Amplify — Turn vegan facts into visuals">
+<meta name="twitter:description" content="Amplify is a free, open-source vegan advocacy studio that transforms facts, research and real-world photography into compelling, shareable graphics without generative AI.">
+<meta name="twitter:image" content="https://michaelsboost.com/amplify/imgs/promo.png">
+<meta name="twitter:image:alt" content="Amplify promotional banner">
+</head>
   <body>
 
 <div x-data="amplify()" x-cloak="" x-effect="queueSave()" class="min-h-screen text-white antialiased" style="background:#09090b">
@@ -116,6 +130,9 @@
           </template>
         </div></div>
     <div class="amp-header-actions ml-auto flex items-center gap-1.5 md:gap-2">
+      <a class="icon-btn amp-donate" href="https://michaelsboost.com/donate" target="_blank" rel="noopener noreferrer" title="Donate" aria-label="Donate to support Amplify"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg></a>
+      <button type="button" class="icon-btn" @click="shareApp()" title="Share Amplify" aria-label="Share Amplify"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.5 6.6-4M8.7 13.5l6.6 4"/></svg></button>
+
       <div class="hidden items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3 py-1.5 text-[11px] font-semibold text-white/50 lg:flex">
         <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
         Autosaved

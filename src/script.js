@@ -433,6 +433,22 @@ function amplify(){
         this.stageW = w; this.stageH = h;
       }
     },
+    async shareApp(){
+      const url = 'https://michaelsboost.com/amplify/';
+      const data = { title: 'Amplify', text: 'Create. Educate. Advocate.', url };
+      if (typeof navigator.share === 'function') {
+        try { await navigator.share(data); return; }
+        catch (error) { if (error && error.name === 'AbortError') return; }
+      }
+      try {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('Clipboard unavailable');
+        await navigator.clipboard.writeText(url);
+        this.toast('Amplify link copied');
+      } catch (error) {
+        window.prompt('Copy the Amplify link:', url);
+      }
+    },
+
     toast(msg){
       this.toastMsg = msg; this.toastShow = true;
       clearTimeout(this._t);

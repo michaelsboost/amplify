@@ -2106,3 +2106,15 @@
 .amp-image-slider input::-moz-range-progress{height:4px;border-radius:99px;background:#34d399;}
 .amp-image-slider input::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:#f4f4f5;}
 .amp-image-slider input:focus-visible{outline:2px solid #34d399;outline-offset:2px;border-radius:6px;}
+
+/* App sharing and support */
+.amp-header-actions .amp-donate { color: #34d399; text-decoration: none; }
+.amp-header-actions .amp-donate:hover { color: #fff; }
+@media(max-width: 560px) {
+  .amp-header { display: grid; grid-template-columns: auto minmax(0,1fr) auto; }
+  .amp-header .amp-brand { display: flex; grid-column: 1; grid-row: 1; }
+  .amp-header .amp-project { grid-column: 2; grid-row: 1; min-width: 0; }
+  .amp-header .amp-project > button { max-width: 100%; }
+  .amp-header .amp-header-actions { grid-column: 3; grid-row: 1; }
+  .amp-header .amp-header-ratios { grid-column: 1 / -1; grid-row: 2; justify-content: center; }
+}
