@@ -1,0 +1,634 @@
+<div x-data="amplify()" x-cloak x-effect="queueSave()" class="min-h-screen text-white antialiased" style="background:#09090b">
+
+<div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+  <div class="absolute -left-40 -top-40 h-[36rem] w-[36rem] rounded-full blur-[130px]" style="background:rgba(16,185,129,.18)"></div>
+  <div class="absolute -right-40 top-1/3 h-[32rem] w-[32rem] rounded-full blur-[130px]" style="background:rgba(236,72,153,.14)"></div>
+  <div class="absolute bottom-[-10rem] left-1/3 h-[30rem] w-[30rem] rounded-full blur-[130px]" style="background:rgba(132,204,22,.12)"></div>
+  <div class="absolute inset-0" style="background:radial-gradient(ellipse at 50% 0%, rgba(16,185,129,.08), transparent 60%)"></div>
+</div>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/><path d="m5 2 .7 1.8L7.5 4.5 5.7 5.2 5 7l-.7-1.8L2.5 4.5l1.8-.7z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.3 17.9A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3.1l-8-14a2 2 0 0 0-3.4 0z"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></symbol>
+</svg>
+
+<div class="flex h-[100dvh] flex-col overflow-hidden">
+
+  <!-- HEADER -->
+  <header class="amp-header z-40 flex shrink-0 items-center gap-2 border-b border-white/10 bg-zinc-950/80 px-3 py-2.5 backdrop-blur-xl md:gap-3 md:px-6 md:py-3">
+    <div class="amp-brand flex items-center gap-2.5">
+      <div class="grid h-9 w-9 place-items-center rounded-xl shadow-lg shadow-emerald-600/30 bg-gradient-to-br from-emerald-500 to-lime-400">
+        <svg class="h-5 w-5 text-zinc-950"><use href="#i-leaf"/></svg>
+      </div>
+      <div class="hidden leading-none sm:block">
+        <div class="font-display text-[16px] font-bold tracking-tight">Amplify</div>
+        <div class="mt-1 text-[9px] font-semibold uppercase tracking-[0.2em] text-white/30">Vegan advocacy</div>
+      </div>
+    </div>
+
+    <!-- PROJECT SWITCHER -->
+    <div class="amp-project relative ml-1 md:ml-3" x-data="{open:false}" @keydown.escape.window="open=false">
+      <button @click="open=!open"
+              class="flex max-w-[180px] items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-2.5 py-1.5 text-[12px] font-semibold text-white/80 transition hover:bg-white/10 hover:text-white sm:max-w-[220px]">
+        <svg class="h-3.5 w-3.5 shrink-0 text-emerald-400"><use href="#i-folder"/></svg>
+        <span class="truncate" x-text="activeProject ? activeProject.name : 'Project'"></span>
+        <svg class="h-3 w-3 shrink-0 opacity-60"><use href="#i-chevron-down"/></svg>
+      </button>
+
+      <div x-show="open" x-cloak @click.away="open=false"
+           x-transition:enter="transition ease-out duration-150"
+           x-transition:enter-start="opacity-0 -translate-y-1"
+           x-transition:enter-end="opacity-100 translate-y-0"
+           class="absolute left-0 top-full z-50 mt-1.5 w-72 overflow-hidden rounded-xl border border-white/10 bg-zinc-900 shadow-2xl">
+        <div class="max-h-[55vh] overflow-y-auto py-1">
+          <template x-for="p in projects" :key="p.id">
+            <button @click="switchProject(p.id); open=false"
+                    class="flex w-full items-center gap-2 px-3 py-2 text-left text-[12.5px] transition hover:bg-white/10"
+                    :class="activeProjectId===p.id ? 'bg-emerald-500/10 text-emerald-300' : 'text-white/70'">
+              <span class="grid h-6 w-6 shrink-0 place-items-center rounded-md text-[10px] font-bold"
+                    :style="'background:linear-gradient(140deg,'+themeOf(p.design.theme).bg+','+themeOf(p.design.theme).accent+')'">
+                <svg class="h-3 w-3" :style="'color:'+themeOf(p.design.theme).text"><use href="#i-image"/></svg>
+              </span>
+              <span class="flex-1 truncate" x-text="p.name"></span>
+              <span x-show="activeProjectId===p.id" class="text-[9px] font-bold uppercase tracking-wider text-emerald-400">Active</span>
+            </button>
+          </template>
+        </div>
+        <div class="border-t border-white/10">
+          <button @click="newProject(); open=false" class="flex w-full items-center gap-2 px-3 py-2 text-left text-[12px] font-semibold text-white/80 transition hover:bg-white/10">
+            <svg class="h-3.5 w-3.5 text-emerald-400"><use href="#i-plus"/></svg> New project
+          </button>
+          <button @click="selectPanel('projects', false); open=false" class="flex w-full items-center gap-2 px-3 py-2 text-left text-[12px] font-semibold text-white/60 transition hover:bg-white/10">
+            <svg class="h-3.5 w-3.5"><use href="#i-layers"/></svg> Manage projects
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="amp-header-ratios"><div class="amp-ratio-picker no-bar flex gap-1 overflow-x-auto rounded-xl border border-white/10 bg-white/5 p-1">
+          <template x-for="r in RATIOS" :key="r.id">
+            <button @click="design.ratio = r.id; activeProject.updatedAt = Date.now()"
+                    class="rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition"
+                    :class="design.ratio===r.id ? 'bg-white text-zinc-950' : 'text-white/45 hover:text-white'"
+                    x-text="r.id"></button>
+          </template>
+        </div></div>
+    <div class="amp-header-actions ml-auto flex items-center gap-1.5 md:gap-2">
+      <div class="hidden items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3 py-1.5 text-[11px] font-semibold text-white/50 lg:flex">
+        <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        Autosaved
+      </div>
+      <button class="icon-btn" @click="togglePanel()" :aria-expanded="panelOpen" aria-controls="amp-inspector" :title="panelOpen ? 'Hide panel' : 'Show panel'" aria-label="Toggle editing panel"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 15h18M9 18h6"/></svg></button><button class="icon-btn" @click="shuffle()" title="Remix">
+            <svg class="h-4 w-4"><use href="#i-refresh"/></svg>
+          </button>
+      <button class="amp-force-save icon-btn" @click="persistAll(); toast('Saved')" title="Force save">
+        <svg class="h-4 w-4"><use href="#i-save"/></svg>
+      </button>
+      <button class="btn-primary" @click="exportPNG()">
+        <svg class="h-4 w-4"><use href="#i-download"/></svg>
+        <span class="hidden sm:inline">Export</span>
+      </button>
+    </div>
+  </header>
+
+  <div :class="{'amp-collapsed': !panelOpen}" :style="`--amp-panel-width:${panelWidth}px;--amp-panel-height:${panelHeight}%`" class="amp-workspace flex min-h-0 flex-1 flex-col md:flex-row">
+
+    <!-- RAIL -->
+    <aside class="amp-rail hidden w-[68px] shrink-0 flex-col items-center gap-2 border-r border-white/10 bg-zinc-900/40 py-5 md:flex">
+      <template x-for="item in [
+        {id:'discover', icon:'i-compass', label:'Discover'},
+        {id:'studio',   icon:'i-sparkles', label:'Studio'},
+        {id:'projects', icon:'i-layers',  label:'Projects'}
+      ]" :key="item.id">
+        <button @click="selectPanel(item.id)"
+                class="group relative grid h-11 w-11 place-items-center rounded-2xl transition"
+                :class="panelOpen && mode===item.id ? 'bg-gradient-to-br from-emerald-500 to-lime-400 text-zinc-950 shadow-lg shadow-emerald-600/30' : 'text-white/40 hover:bg-white/5 hover:text-white'">
+          <svg class="h-5 w-5"><use :href="'#'+item.icon"/></svg>
+          <span class="amp-nav-label pointer-events-none absolute left-full z-50 ml-2 whitespace-nowrap rounded-lg border border-white/10 bg-zinc-800 px-2.5 py-1 text-[11px] font-semibold text-white opacity-0 shadow-xl transition group-hover:opacity-100" x-text="item.label"></span>
+        </button>
+      </template>
+      <div class="mt-auto grid h-11 w-11 place-items-center rounded-2xl border border-white/10 bg-white/5 text-[11px] font-bold text-white/50">AM</div>
+    </aside>
+
+    <!-- STAGE -->
+    <main class="amp-main order-1 flex h-[42vh] shrink-0 flex-col md:order-3 md:h-auto md:min-w-0 md:flex-1">
+
+      <div id="stage" class="relative min-h-0 flex-1 overflow-hidden">
+        <div id="artboard"
+             class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/10 transition-[width,height] duration-300"
+             :style="artStyle()">
+
+          <canvas id="artCanvas" class="h-full w-full" x-effect="refreshArt()" :style="canMoveImage() ? 'touch-action:none;cursor:'+(imageDrag?'grabbing':'grab') : ''" @pointerdown="startImageDrag($event)" @pointermove="moveImageDrag($event)" @pointerup="endImageDrag($event)" @pointercancel="endImageDrag($event)" @lostpointercapture="endImageDrag($event)" aria-label="Artwork preview; drag to reposition photo"></canvas>
+          <div x-show="renderError" x-text="renderError" class="absolute inset-x-0 bottom-0 bg-black/90 p-3 text-xs text-amber-200"></div>
+        </div>
+      </div>
+    <div class="amp-stage-footer"><span x-text="design.ratio"></span><span aria-hidden="true">·</span><span x-text="(RATIOS.find(r=>r.id===design.ratio)||RATIOS[0]).w + ' × ' + (RATIOS.find(r=>r.id===design.ratio)||RATIOS[0]).h + ' px'"></span></div>
+    </main>
+
+    <!-- PANEL -->
+    <section id="amp-inspector" x-show="panelOpen" class="amp-panel order-2 flex min-h-0 flex-1 flex-col overflow-y-auto border-white/10 md:order-2 md:w-[380px] md:flex-none md:border-r">
+      <div class="amp-panel-handle" role="separator" tabindex="0" :aria-orientation="desktopPanel() ? 'vertical' : 'horizontal'" aria-label="Resize editing panel" @pointerdown="startPanelResize($event)" @pointermove="movePanelResize($event)" @pointerup="endPanelResize($event)" @pointercancel="endPanelResize($event)" @lostpointercapture="endPanelResize($event)" @keydown="panelKey($event)" @dblclick="resetPanelSize()"><span></span></div>
+      <div class="amp-panel-scroll space-y-5 p-4 pb-8 md:p-5">
+
+        <!-- DISCOVER -->
+        <div x-show="mode==='discover'" x-transition.opacity class="space-y-4">
+          <div>
+            <h2 class="font-display text-xl font-bold tracking-tight">Discover</h2>
+            <p class="mt-0.5 text-xs text-white/40">Facts, research &amp; stats for vegan advocacy.</p>
+          </div>
+
+          <div class="flex gap-2">
+            <div class="relative flex-1">
+              <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white/30"><use href="#i-search"/></svg>
+              <input x-model="q" @keydown.enter.prevent="searchWeb()" type="text"
+                     class="field field-search" placeholder="Search vegan research…">
+            </div>
+            <button class="icon-btn" @click="surprise()" title="Surprise me">
+              <svg class="h-4 w-4"><use href="#i-zap"/></svg>
+            </button>
+          </div>
+
+          <div class="no-bar -mx-1 flex gap-1.5 overflow-x-auto px-1">
+            <template x-for="c in ['All','Animals','Environment','Health','Food','Ethics']" :key="c">
+              <button @click="cat = c"
+                      class="chip"
+                      :class="cat===c ? 'chip-active' : ''"
+                      x-text="c"></button>
+            </template>
+          </div>
+
+          <button class="btn-soft w-full" @click="searchWeb()" :disabled="searching">
+            <svg class="h-4 w-4" x-show="!searching"><use href="#i-book"/></svg>
+            <svg class="h-4 w-4 animate-spin" x-show="searching" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9" stroke-opacity=".25"/><path d="M21 12a9 9 0 0 0-9-9" stroke-linecap="round"/></svg>
+            <span x-text="searching ? 'Searching research…' : 'Search the research index'"></span>
+          </button>
+
+          <div class="space-y-2.5">
+            <template x-for="f in filteredFacts()" :key="f.id">
+              <article class="card group fade-up p-3.5 transition hover:border-white/20 hover:bg-white/10">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-300" x-text="f.cat"></span>
+                  <button @click="addFact(f)" class="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-white/10 text-white transition hover:bg-white hover:text-zinc-950 active:scale-90">
+                    <svg class="h-3.5 w-3.5"><use href="#i-plus"/></svg>
+                  </button>
+                </div>
+                <p class="mt-2 font-display text-[22px] font-extrabold leading-none tracking-tight text-white" x-text="f.stat"></p>
+                <p class="mt-1.5 text-[12.5px] leading-snug text-white/60" x-text="f.text"></p>
+                <div class="mt-2.5 flex items-center justify-between gap-2">
+                  <span class="truncate text-[10px] font-medium uppercase tracking-wider text-white/30" x-text="f.source + (f.url ? '' : ' · review source')"></span>
+                  <div class="flex shrink-0 gap-1">
+                    <button @click="openImages(f.cat + ' animals')" class="grid h-6 w-6 place-items-center rounded-md text-white/40 transition hover:bg-white/10 hover:text-white" title="Find imagery">
+                      <svg class="h-3.5 w-3.5"><use href="#i-image"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </template>
+          </div>
+
+          <div x-show="searched" class="space-y-2.5">
+            <div class="flex items-center gap-2 pt-1">
+              <div class="h-px flex-1 bg-white/10"></div>
+              <span class="label">Research index</span>
+              <div class="h-px flex-1 bg-white/10"></div>
+            </div>
+            <template x-for="f in webFacts" :key="f.id">
+              <article class="card fade-up p-3.5">
+                <div class="flex gap-3">
+                  <img x-show="f.thumb" :src="f.thumb" class="h-14 w-14 shrink-0 rounded-lg object-cover" alt="">
+                  <div class="min-w-0 flex-1">
+                    <p class="text-[12.5px] leading-snug text-white/75" x-text="f.text"></p>
+                    <div class="mt-2 flex items-center justify-between gap-2">
+                      <a :href="f.url" target="_blank" rel="noopener" class="flex items-center gap-1 truncate text-[10px] font-semibold uppercase tracking-wider text-emerald-300 hover:underline">
+                        <svg class="h-3 w-3 shrink-0"><use href="#i-external"/></svg>
+                        <span class="truncate" x-text="f.source + (f.url ? '' : ' · review source')"></span>
+                      </a>
+                      <button @click="addFact(f)" class="grid h-6 w-6 shrink-0 place-items-center rounded-md bg-white/10 text-white transition hover:bg-white hover:text-zinc-950">
+                        <svg class="h-3.5 w-3.5"><use href="#i-plus"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </template>
+          </div>
+        </div>
+
+        <!-- STUDIO -->
+        <div x-show="mode==='studio'" x-transition.opacity class="space-y-4">
+          <div>
+            <h2 class="font-display text-xl font-bold tracking-tight">Studio</h2>
+            <p class="mt-0.5 text-xs text-white/40">Design your vegan advocacy graphic. Everything is live.</p>
+          </div>
+
+          <div class="flex gap-1 rounded-xl border border-white/10 bg-white/5 p-1">
+            <template x-for="t in [{id:'content',label:'Content'},{id:'style',label:'Style'},{id:'image',label:'Image'}]" :key="t.id">
+              <button @click="studioTab = t.id" class="seg"
+                      :class="studioTab===t.id ? 'seg-active' : ''"
+                      x-text="t.label"></button>
+            </template>
+          </div>
+
+          <!-- CONTENT -->
+          <div x-show="studioTab==='content'" class="space-y-3.5">
+            <div class="space-y-1.5">
+              <label class="label">Headline</label>
+              <textarea x-model="design.headline" @input="activeProject.updatedAt = Date.now()" rows="3" class="field resize-none" placeholder="What should people know about animals, health or the planet?"></textarea>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="space-y-1.5">
+                <label class="label">Stat</label>
+                <input x-model="design.stat" @input="activeProject.updatedAt = Date.now()" type="text" class="field" placeholder="73%">
+              </div>
+              <div class="space-y-1.5">
+                <label class="label">Stat label</label>
+                <input x-model="design.statLabel" @input="activeProject.updatedAt = Date.now()" type="text" class="field" placeholder="fewer emissions">
+              </div>
+            </div>
+            <div class="space-y-1.5">
+              <label class="label">Supporting line</label>
+              <textarea x-model="design.body" @input="activeProject.updatedAt = Date.now()" rows="2" class="field resize-none" placeholder="Add context or a call to action…"></textarea>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="space-y-1.5">
+                <label class="label">Source</label>
+                <input x-model="design.source" @input="activeProject.updatedAt = Date.now()" type="text" class="field" placeholder="Faunalytics · 2023">
+              </div>
+              <div class="space-y-1.5">
+                <label class="label">Handle</label>
+                <input :value="design.brand" @input="setBrand($event.target.value)" type="text" class="field" placeholder="@yourhandle">
+              </div>
+            </div>
+          </div>
+
+          <!-- STYLE -->
+          <div x-show="studioTab==='style'" class="space-y-4">
+            <div class="space-y-2">
+              <label class="label">Templates</label>
+              <div class="grid grid-cols-3 gap-2">
+                <template x-for="t in TEMPLATES" :key="t.id">
+                  <button @click="applyTemplate(t)"
+                          class="group relative overflow-hidden rounded-xl border border-white/10 p-2 text-left transition hover:border-white/30"
+                          :style="'background:linear-gradient(150deg,'+themeOf(t.theme).bg+','+themeOf(t.theme).bg2+')'">
+                    <div class="h-8 w-full rounded-md" :style="'background:'+themeOf(t.theme).accent+'22;border:1px solid '+themeOf(t.theme).accent+'55'"></div>
+                    <span class="mt-1.5 block truncate text-[10px] font-bold" :style="'color:'+themeOf(t.theme).text" x-text="t.name"></span>
+                  </button>
+                </template>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <label class="label">Palette</label>
+              <div class="flex flex-wrap gap-2">
+                <template x-for="t in THEMES" :key="t.id">
+                  <button @click="design.theme = t.id; activeProject.updatedAt = Date.now()" :title="t.name"
+                          class="h-9 w-9 rounded-full ring-2 transition active:scale-90"
+                          :class="design.theme===t.id ? 'ring-white' : 'ring-white/10 hover:ring-white/40'"
+                          :style="'background:linear-gradient(140deg,'+t.bg+' 40%,'+t.accent+' 100%)'"></button>
+                </template>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <label class="label">Layout</label>
+              <div class="grid grid-cols-4 gap-1.5">
+                <template x-for="l in LAYOUTS" :key="l.id">
+                  <button @click="design.layout = l.id; activeProject.updatedAt = Date.now()"
+                          class="flex flex-col items-center gap-1 rounded-xl border px-1 py-2 transition"
+                          :class="design.layout===l.id ? 'border-white/60 bg-white/10' : 'border-white/10 bg-white/5 hover:bg-white/10'">
+                    <span class="flex h-7 w-5 flex-col overflow-hidden rounded-[3px] bg-white/10">
+                      <span class="w-full" :class="l.id==='hero' ? 'flex-1 bg-white/70' : l.id==='split' ? 'h-1/2 bg-white/70' : l.id==='stat' ? 'flex-1 bg-white/20' : 'flex-1 bg-white/10'"></span>
+                      <span x-show="l.id!=='hero'" class="w-full flex-1 bg-white/20"></span>
+                    </span>
+                    <span class="text-[9px] font-bold text-white/60" x-text="l.name"></span>
+                  </button>
+                </template>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <label class="label">Typeface</label>
+              <div class="grid grid-cols-3 gap-1.5">
+                <template x-for="f in FONTS" :key="f.id">
+                  <button @click="design.font = f.id; activeProject.updatedAt = Date.now()"
+                          class="rounded-xl border px-2 py-2 transition"
+                          :class="design.font===f.id ? 'border-white/60 bg-white/10' : 'border-white/10 bg-white/5 hover:bg-white/10'">
+                    <span class="block truncate text-[13px] font-bold text-white" :style="'font-family:'+f.display" x-text="f.name"></span>
+                  </button>
+                </template>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <label class="label">Format</label>
+              <div class="grid grid-cols-4 gap-1.5">
+                <template x-for="r in RATIOS" :key="r.id">
+                  <button @click="design.ratio = r.id; activeProject.updatedAt = Date.now()"
+                          class="rounded-xl border px-1 py-2 transition"
+                          :class="design.ratio===r.id ? 'border-white/60 bg-white/10' : 'border-white/10 bg-white/5 hover:bg-white/10'">
+                    <span class="block text-[10px] font-bold text-white/80" x-text="r.id"></span>
+                    <span class="block text-[8px] uppercase tracking-wide text-white/30" x-text="r.name"></span>
+                  </button>
+                </template>
+              </div>
+            </div>
+          </div>
+
+          <!-- IMAGE -->
+          <div x-show="studioTab==='image'" class="space-y-3.5">
+
+            <div class="rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2.5">
+              <div class="flex items-start gap-2 text-[11px] leading-relaxed text-amber-200/90">
+                <svg class="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-400"><use href="#i-alert"/></svg>
+                <span>Some results may depict animal suffering. Amplify is built for advocacy — use graphic imagery with care and context.</span>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <label class="label">Upload your own</label>
+              <input type="file" x-ref="uploadInput" @change="handleUpload($event)" accept="image/*" class="hidden">
+              <button class="btn-soft w-full" @click="$refs.uploadInput.click()">
+                <svg class="h-4 w-4"><use href="#i-upload"/></svg> Upload image from device
+              </button>
+              <p class="text-[10.5px] leading-relaxed text-white/35">Use your own footage, screenshots, or investigation photos. Files are compressed in your browser — nothing is uploaded to a server.</p>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between">
+                <label class="label">Current image</label>
+                <span x-show="isUploaded()" class="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-emerald-300">Uploaded</span>
+              </div>
+              <div class="relative overflow-hidden rounded-xl border border-white/10 bg-white/5">
+                <template x-if="design.image">
+                  <img :src="design.image" class="h-32 w-full object-cover" alt="">
+                </template>
+                <template x-if="!design.image">
+                  <div class="grid h-32 w-full place-items-center text-white/25">
+                    <svg class="h-7 w-7"><use href="#i-image"/></svg>
+                  </div>
+                </template>
+              </div>
+            </div>
+
+            <section x-show="canMoveImage()" class="amp-image-controls" aria-label="Image position">
+              <div class="amp-image-heading">
+                <div class="amp-image-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg><span>Image position</span></div>
+                <button type="button" class="amp-image-reset" @click="resetImagePosition()" title="Reset image position" aria-label="Reset image position"><svg aria-hidden="true"><use href="#i-refresh"/></svg><span>Reset</span></button>
+              </div>
+              <p class="amp-image-hint">Drag to move · Pinch to zoom</p>
+              <label class="amp-image-slider"><span class="amp-image-slider-label"><span>Zoom</span><output x-text="Math.round((design.imageZoom||1)*100)+'%'"></output></span><input type="range" min="1" max="4" step="0.01" :value="design.imageZoom??1" :style="'--fill:'+(((design.imageZoom||1)-1)/3*100)+'%'" @input="design.imageZoom=Number($event.target.value)"></label>
+              <label class="amp-image-slider"><span class="amp-image-slider-label"><span>Horizontal</span><output x-text="Math.round(design.imageX??50)+'%'"></output></span><input type="range" min="0" max="100" step="1" :value="design.imageX??50" :style="'--fill:'+(design.imageX??50)+'%'" @input="design.imageX=Number($event.target.value)"></label>
+              <label class="amp-image-slider"><span class="amp-image-slider-label"><span>Vertical</span><output x-text="Math.round(design.imageY??50)+'%'"></output></span><input type="range" min="0" max="100" step="1" :value="design.imageY??50" :style="'--fill:'+(design.imageY??50)+'%'" @input="design.imageY=Number($event.target.value)"></label>
+            </section>
+            <div class="grid grid-cols-2 gap-2">
+              <button class="btn-soft" @click="openImages(imgQ)">
+                <svg class="h-4 w-4"><use href="#i-search"/></svg> Find imagery
+              </button>
+              <button class="btn-soft" @click="clearImage()">
+                <svg class="h-4 w-4"><use href="#i-x"/></svg> Remove
+              </button>
+            </div>
+
+            <p class="text-[11px] leading-relaxed text-white/35">
+              Queries Openverse and Wikimedia Commons simultaneously. Only results with recognized reuse licenses and attribution are shown.
+            </p>
+
+            <div class="space-y-1.5">
+              <label class="label">Quick picks</label>
+              <div class="flex flex-wrap gap-1.5">
+                <template x-for="c in IMG_PICKS" :key="c">
+                  <button @click="openImages(c)" class="chip" x-text="c"></button>
+                </template>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <label class="label">Handle</label>
+              <input :value="design.brand" @input="setBrand($event.target.value)" type="text" class="field" placeholder="@yourhandle">
+              <p class="text-[10.5px] leading-relaxed text-white/35">Displayed in the top-right of your graphic. Clear the field to hide it.</p>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- PROJECTS -->
+        <div x-show="mode==='projects'" x-transition.opacity class="space-y-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h2 class="font-display text-xl font-bold tracking-tight">Projects</h2>
+              <p class="mt-0.5 text-xs text-white/40">Work on multiple campaigns at once.</p>
+            </div>
+            <div class="flex gap-1.5">
+              <button class="icon-btn" @click="exportAllProjects()" title="Export all as .json">
+                <svg class="h-4 w-4"><use href="#i-download"/></svg>
+              </button>
+              <input type="file" x-ref="importFile" @change="importProjectJson($event)" accept="application/json,.json" class="hidden">
+              <button class="icon-btn" @click="$refs.importFile.click()" title="Import .json project">
+                <svg class="h-4 w-4"><use href="#i-upload"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button class="btn-primary" @click="newProject()">
+              <svg class="h-4 w-4"><use href="#i-plus"/></svg> New project
+            </button>
+            <button class="btn-soft" @click="$refs.importFile.click()">
+              <svg class="h-4 w-4"><use href="#i-upload"/></svg> Import
+            </button>
+          </div>
+
+          <p class="text-[10.5px] leading-relaxed text-white/30">Projects are saved to this browser. Export as .json to back up or move to another device.</p>
+
+          <div class="space-y-2.5">
+            <template x-for="p in projects" :key="p.id">
+              <div class="group relative overflow-hidden rounded-xl border transition"
+                   :class="activeProjectId===p.id ? 'border-emerald-500/50 bg-emerald-500/5' : 'border-white/10 bg-white/[0.03] hover:bg-white/[0.06]'">
+
+                <div class="flex gap-3 p-2.5">
+                  <!-- preview -->
+                  <button @click="switchProject(p.id); selectPanel('studio', false)"
+                          class="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg"
+                          :style="'background:linear-gradient(160deg,'+themeOf(p.design.theme).bg+','+themeOf(p.design.theme).bg2+')'">
+                    <img x-show="p.design.image && (p.design.layout==='hero'||p.design.layout==='split')"
+                         :src="p.design.image" class="h-full w-full object-cover opacity-70" alt="">
+                    <span class="absolute inset-x-1 bottom-1 h-0.5 rounded-full" :style="'background:'+themeOf(p.design.theme).accent"></span>
+                  </button>
+
+                  <!-- info -->
+                  <div class="min-w-0 flex-1">
+                    <div x-show="renamingId!==p.id">
+                      <button @click="startRename(p)" class="group/name flex w-full items-center gap-1 text-left">
+                        <span class="truncate text-[13px] font-semibold text-white" x-text="p.name"></span>
+                        <svg class="h-3 w-3 shrink-0 text-white/20 opacity-0 transition group-hover/name:opacity-100"><use href="#i-pencil"/></svg>
+                      </button>
+                    </div>
+                    <div x-show="renamingId===p.id">
+                      <input :id="'rename-'+p.id" x-model="renameDraft"
+                             @keydown.enter.prevent="commitRename()"
+                             @keydown.escape="renamingId=null"
+                             @blur="commitRename()"
+                             type="text" class="w-full rounded-md border border-emerald-500/50 bg-black/40 px-2 py-1 text-[12.5px] text-white outline-none">
+                    </div>
+                    <div class="mt-1 flex items-center gap-2 text-[10px] uppercase tracking-wider text-white/35">
+                      <span x-text="p.design.ratio"></span>
+                      <span>·</span>
+                      <span x-text="p.design.layout"></span>
+                      <span x-show="p.design.image && p.design.image.indexOf('data:')===0" class="rounded-full bg-emerald-500/20 px-1.5 py-0.5 text-[9px] font-bold text-emerald-300">UP</span>
+                    </div>
+                    <div class="mt-1 text-[10px] text-white/25" x-text="new Date(p.updatedAt).toLocaleDateString()"></div>
+                  </div>
+
+                  <!-- actions -->
+                  <div class="flex shrink-0 flex-col gap-1">
+                    <button @click="switchProject(p.id); selectPanel('studio', false)"
+                            class="rounded-md px-2 py-1 text-[10px] font-bold uppercase tracking-wider transition"
+                            :class="activeProjectId===p.id ? 'bg-emerald-500/20 text-emerald-300' : 'text-white/50 hover:bg-white/10 hover:text-white'"
+                            x-text="activeProjectId===p.id ? 'Open' : 'Switch'"></button>
+                  </div>
+                </div>
+
+                <div class="flex gap-1 border-t border-white/5 px-2 py-1.5">
+                  <button @click="duplicateProject(p.id)" class="flex items-center gap-1 rounded-md px-2 py-1 text-[10.5px] font-semibold text-white/50 transition hover:bg-white/10 hover:text-white">
+                    <svg class="h-3 w-3"><use href="#i-copy"/></svg> Duplicate
+                  </button>
+                  <button @click="exportProjectJson(p.id)" class="flex items-center gap-1 rounded-md px-2 py-1 text-[10.5px] font-semibold text-white/50 transition hover:bg-white/10 hover:text-white">
+                    <svg class="h-3 w-3"><use href="#i-download"/></svg> .json
+                  </button>
+                  <button @click="deleteProject(p.id)" class="ml-auto flex items-center gap-1 rounded-md px-2 py-1 text-[10.5px] font-semibold text-red-400/70 transition hover:bg-red-500/10 hover:text-red-300">
+                    <svg class="h-3 w-3"><use href="#i-trash"/></svg> Delete
+                  </button>
+                </div>
+              </div>
+            </template>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <!-- MOBILE NAV -->
+  <nav class="z-40 shrink-0 border-t border-white/10 bg-zinc-950/90 backdrop-blur-xl md:hidden" style="padding-bottom:env(safe-area-inset-bottom)">
+    <div class="grid grid-cols-3">
+      <template x-for="item in [
+        {id:'discover', icon:'i-compass', label:'Discover'},
+        {id:'studio',   icon:'i-sparkles', label:'Studio'},
+        {id:'projects', icon:'i-layers',  label:'Projects'}
+      ]" :key="item.id">
+        <button @click="selectPanel(item.id)" class="flex flex-col items-center gap-1 py-2.5 transition"
+                :class="panelOpen && mode===item.id ? 'text-white' : 'text-white/35'">
+          <svg class="h-5 w-5"><use :href="'#'+item.icon"/></svg>
+          <span class="text-[9px] font-bold uppercase tracking-wider" x-text="item.label"></span>
+        </button>
+      </template>
+    </div>
+  </nav>
+</div>
+
+<!-- IMAGE MODAL -->
+<div x-show="imgOpen" x-cloak class="fixed inset-0 z-50 flex items-end justify-center md:items-center" x-transition.opacity>
+  <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" @click="imgOpen = false"></div>
+  <div class="relative flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-t-3xl border border-white/10 bg-zinc-900 md:rounded-3xl"
+       x-transition:enter="transition ease-out duration-300" x-transition:enter-start="translate-y-8 opacity-0 md:translate-y-0 md:scale-95" x-transition:enter-end="translate-y-0 opacity-100 md:scale-100">
+
+    <div class="flex items-center gap-2 border-b border-white/10 p-3.5">
+      <div class="relative flex-1">
+        <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white/30"><use href="#i-search"/></svg>
+        <input x-model="imgQ" @keydown.enter.prevent="fetchImages(imgQ)" type="text" class="field field-search" placeholder="factory farm, slaughterhouse, animal cruelty…">
+      </div>
+      <button class="btn-soft" @click="fetchImages(imgQ)">Search</button>
+      <button class="icon-btn" @click="imgOpen = false"><svg class="h-4 w-4"><use href="#i-x"/></svg></button>
+    </div>
+
+    <div class="border-b border-white/10 bg-amber-500/5 px-3.5 py-2.5">
+      <div class="flex items-start gap-2 text-[11px] leading-relaxed text-amber-200/80">
+        <svg class="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-400"><use href="#i-alert"/></svg>
+        <span>Some results may depict animal suffering. Use graphic imagery with care and context.</span>
+      </div>
+      <div class="mt-2 flex items-center gap-2">
+        <input type="file" x-ref="uploadInputModal" @change="handleUpload($event)" accept="image/*" class="hidden">
+        <button class="btn-soft text-[11px]" @click="$refs.uploadInputModal.click()">
+          <svg class="h-3.5 w-3.5"><use href="#i-upload"/></svg> Upload your own image
+        </button>
+        <span class="text-[10px] text-white/30">Sources: Openverse + Wikimedia Commons</span>
+      </div>
+    </div>
+
+    <div class="no-bar flex gap-1.5 overflow-x-auto border-b border-white/10 px-3.5 py-2">
+      <template x-for="c in IMG_PICKS" :key="c">
+        <button @click="imgQ = c; fetchImages(c)"
+                class="chip"
+                :class="imgQ===c ? 'chip-active' : ''"
+                x-text="c"></button>
+      </template>
+    </div>
+
+    <div class="no-bar flex-1 overflow-y-auto p-3.5">
+      <div x-show="imgLoading" class="grid grid-cols-3 gap-2 sm:grid-cols-4">
+        <template x-for="i in 16" :key="i">
+          <div class="shimmer aspect-square rounded-xl"></div>
+        </template>
+      </div>
+      <div x-show="!imgLoading" class="grid grid-cols-3 gap-2 sm:grid-cols-4">
+        <template x-for="(img,i) in images" :key="i">
+          <button @click="applyImage(img)"
+                  class="group relative aspect-square overflow-hidden rounded-xl border border-white/10 transition hover:border-white/50">
+            <img :src="img.thumb" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" alt="" loading="lazy">
+            <span class="absolute left-1 top-1 rounded-full bg-black/60 px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wider text-white/70 backdrop-blur" x-text="img.source"></span>
+            <div class="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/80 via-transparent to-transparent p-2 opacity-0 transition group-hover:opacity-100">
+              <span class="text-[9px] font-bold text-white" x-text="img.license"></span>
+              <span class="truncate text-[9px] text-white/60" x-text="img.creator"></span>
+            </div>
+          </button>
+        </template>
+      </div>
+      <p class="mt-3 text-center text-[10.5px] text-white/25">
+        Imagery via Openverse (public domain &amp; Creative Commons) and Wikimedia Commons, with license metadata.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div x-show="toastShow" x-cloak class="pointer-events-none fixed bottom-24 left-1/2 z-[60] -translate-x-1/2 md:bottom-8"
+     x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-3" x-transition:enter-end="opacity-100 translate-y-0"
+     x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0">
+  <div class="flex items-center gap-2 rounded-full border border-white/15 bg-zinc-800/95 px-4 py-2.5 shadow-2xl backdrop-blur-xl">
+    <span class="grid h-5 w-5 place-items-center rounded-full bg-gradient-to-br from-emerald-500 to-lime-400">
+      <svg class="h-3 w-3 text-zinc-950"><use href="#i-check"/></svg>
+    </span>
+    <span class="text-[12.5px] font-semibold text-white" x-text="toastMsg"></span>
+  </div>
+</div>
+
+<script>
+  (function(){
+    function reveal(){ if (document.body) document.body.removeAttribute('x-cloak'); }
+    if (document.readyState === 'complete' || document.readyState === 'interactive') setTimeout(reveal, 1500);
+    else window.addEventListener('DOMContentLoaded', function(){ setTimeout(reveal, 1500); });
+  })();
+</script>
+
+</div>

@@ -1,0 +1,36 @@
+{
+  "theme_color": "#0a0a0a",
+  "background_color": "#0a0a0a",
+  "display": "standalone",
+  "start_url": "./index.html",
+  "lang": "en-US",
+  "name": "Amplify",
+  "short_name": "Amplify",
+  "description": "Amplify is a free, open-source vegan advocacy studio that transforms facts, research and real-world photography into compelling, shareable graphics without generative AI.",
+  "icons": [
+    {
+      "src": "./imgs/logo-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./imgs/logo-256x256.png",
+      "sizes": "256x256",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./imgs/logo-384x384.png",
+      "sizes": "384x384",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./imgs/logo-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
